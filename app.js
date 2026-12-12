@@ -1,18 +1,18 @@
-// Nav active state, scroll fallback, footer year. No dependencies.
+// Nav active state, nav hide-on-scroll, reveal fallback, footer year. No dependencies.
 (function () {
-  document.getElementById('year').textContent = new Date().getFullYear();
+  var doc = document;
+  doc.getElementById('year').textContent = new Date().getFullYear();
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var supportsSDA = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
 
-  // Fallback: reveal sections with IntersectionObserver when the browser
-  // has no scroll-driven animations, or when the visitor asked for less motion.
+  // ---- reveal fallback for browsers without scroll-driven animations ----
   if (!supportsSDA || reduce) {
-    document.documentElement.classList.add('no-sda');
-    var items = document.querySelectorAll('.reveal');
-    if (reduce) {
+    doc.documentElement.classList.add('no-sda');
+    var items = doc.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
       items.forEach(function (el) { el.classList.add('in'); });
-    } else if ('IntersectionObserver' in window) {
+    } else {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -20,34 +20,29 @@
             io.unobserve(entry.target);
           }
         });
-      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
       items.forEach(function (el) { io.observe(el); });
-    } else {
-      items.forEach(function (el) { el.classList.add('in'); });
     }
-
-    // Simple progress bar for the fallback path.
-    var bar = document.querySelector('.progress span');
-    var onScroll = function () {
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      var p = max > 0 ? window.scrollY / max : 0;
-      bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)) + ')';
-    };
+    var bar = doc.querySelector('.progress span');
     if (bar) {
+      var onScroll = function () {
+        var max = doc.documentElement.scrollHeight - window.innerHeight;
+        var p = max > 0 ? window.scrollY / max : 0;
+        bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)) + ')';
+      };
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
       onScroll();
     }
   }
 
-  // Active section in the pill nav.
-  var links = Array.prototype.slice.call(document.querySelectorAll('.pill a[href^="#"]'));
-  var targets = links
-    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
-    .filter(Boolean);
+  // ---- nav: active section + hide while reading downward ----
+  var nav = doc.getElementById('nav');
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var targets = links.map(function (a) { return doc.querySelector(a.getAttribute('href')); }).filter(Boolean);
 
   if ('IntersectionObserver' in window && targets.length) {
-    var nav = new IntersectionObserver(function (entries) {
+    var navIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         links.forEach(function (a) {
@@ -55,6 +50,31 @@
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-    targets.forEach(function (t) { nav.observe(t); });
+    targets.forEach(function (t) { navIO.observe(t); });
   }
+
+  var lastY = window.scrollY;
+  var ticking = false;
+  var setNav = function () {
+    var y = window.scrollY;
+    var goingDown = y > lastY + 6;
+    var goingUp = y < lastY - 6;
+    if (y < 140) {
+      nav.classList.remove('is-hidden');
+    } else if (goingDown) {
+      nav.classList.add('is-hidden');
+    } else if (goingUp) {
+      nav.classList.remove('is-hidden');
+    }
+    lastY = y;
+    ticking = false;
+  };
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(setNav); }
+  }, { passive: true });
+
+  // always show the nav again when the pointer reaches the top of the page
+  window.addEventListener('pointermove', function (e) {
+    if (e.clientY < 90) nav.classList.remove('is-hidden');
+  }, { passive: true });
 })();
