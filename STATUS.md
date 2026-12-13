@@ -44,3 +44,6 @@ Live reference: https://sky-portfolio-six.vercel.app/
 - Vault request minted for a GitHub fine-grained PAT (request_B47DGFZKN35DT5WV7PKP2JCN5NW2OUHC), scoped to portfolio-site, Contents R/W, sandbox access on.
 - Push script ready at /tmp/push.sh: fetches origin/main, layers this tree on top (read-tree --reset from master), fast-forward push, no force. Remote main currently holds the old static HTML site.
 - Vercel: live sahilynot.vercel.app is byte-identical to repo index.html (diff = one trailing newline). Git-app connection still unverified; needs the Vercel dashboard Deployments screen.
+- DEPLOYED. resume-site main: 55ad420 (CV) -> 09920d7 (portfolio) -> b7d914a (verified-author redeploy) -> d915e61 (vercel.json framework nextjs). Live: sahilore.vercel.app serves the portfolio, /resume serves the CV.
+- Vercel project is under team samarthyaveers-projects, project "sahilore". Static preset was serving only public/ until vercel.json declared nextjs.
+- Commits must be authored as 145579288+sahilynot@users.noreply.github.com or Vercel blocks the deploy.
