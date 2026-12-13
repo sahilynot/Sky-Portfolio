@@ -85,7 +85,7 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
             >
               <span className="postcard-paper">
                 <span className="postcard-picture">
-                  <Image {...project.image} alt="" sizes={postcardSizes} unoptimized loading="eager" />
+                  <Image {...project.image} alt="" sizes={postcardSizes} unoptimized loading="lazy" decoding="async" />
                 </span>
                 <span className="postcard-caption">
                   <span className="postcard-category">{project.category}</span>
@@ -121,7 +121,7 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
               <Icon name="close" />
             </button>
             <div className="project-detail-picture">
-              <Image {...selection.project.image} alt={selection.project.image.alt} sizes={detailSizes} unoptimized loading="eager" />
+              <Image {...selection.project.image} alt={selection.project.image.alt} sizes={detailSizes} unoptimized loading="lazy" decoding="async" />
             </div>
             <div className="project-detail-copy">
               <p className="postcard-category">{selection.project.category}</p>

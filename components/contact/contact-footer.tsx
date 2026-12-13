@@ -30,7 +30,7 @@ export function ContactFooter() {
           <div className="footer-socials">
             <a href={profile.github} target="_blank" rel="noreferrer">GitHub <Icon name="diagonal" /></a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="diagonal" /></a>
-            <a href="/resume">Resume</a>
+            <a href="/resume.pdf" target="_blank" rel="noopener">Resume <Icon name="diagonal" /></a>
           </div>
           <p className="credit-line">Built on <a href="https://github.com/aswin-panengal/sky-portfolio" target="_blank" rel="noreferrer">Sky Portfolio</a> by Aswin Panengal</p>
           <BackToTop />

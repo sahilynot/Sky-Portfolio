@@ -18,7 +18,7 @@ export default function Home() {
           <a href="#about">About</a>
           <a href="#work">Work</a>
           <a href="#contact">Contact</a>
-          <a href="/resume">Resume</a>
+          <a href="/resume.pdf" target="_blank" rel="noopener">Resume</a>
         </nav>
       </header>
 

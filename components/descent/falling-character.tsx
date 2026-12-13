@@ -56,6 +56,21 @@ export function FallingCharacter() {
       return image;
     });
     const artworkImages = [seated, ...images.values()];
+    // The eight canvas-only poses are dead weight until the reader starts
+    // scrolling, so they are not requested up front. Reduced-motion readers
+    // never see the fall layer at all and never fetch them.
+    let posesRequested = false;
+    const requestPoses = () => {
+      if (posesRequested || !motion.matches) return;
+      posesRequested = true;
+      images.forEach((image, src) => {
+        if (!image.getAttribute("src")) {
+          image.fetchPriority = "low";
+          image.src = src;
+        }
+      });
+      scheduleMeasurement();
+    };
     const silhouette = new Path2D(seatedCutout);
     let routeBounds: ReturnType<NonNullable<typeof route>["measure"]> | undefined;
     let flight: Flight | null = null;
@@ -89,11 +104,9 @@ export function FallingCharacter() {
         return;
       }
 
+      if (!posesRequested) return;
       const viewportHeight = window.innerHeight;
       routeBounds = route?.measure(viewportHeight);
-      images.forEach((image, src) => {
-        if (!image.getAttribute("src")) image.src = src;
-      });
       if (!chair.naturalWidth || artworkImages.some((image) => !image.naturalWidth)) {
         schedule();
         return;
@@ -311,6 +324,18 @@ export function FallingCharacter() {
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", scheduleMeasurement);
     motion.addEventListener("change", measure);
+    motion.addEventListener("change", requestPoses);
+    // First scroll, or two seconds after load, whichever comes first.
+    const onFirstScroll = () => {
+      requestPoses();
+      window.removeEventListener("scroll", onFirstScroll);
+    };
+    window.addEventListener("scroll", onFirstScroll, { passive: true, once: true });
+    // Warm the poses a couple of seconds in, unless the connection is metered
+    // or slow, in which case wait until the reader actually scrolls.
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const metered = Boolean(connection?.saveData) || /(^|-)2g$|slow-2g/.test(connection?.effectiveType ?? "");
+    const poseTimer = metered ? 0 : window.setTimeout(requestPoses, 2000);
     chair.addEventListener("load", scheduleMeasurement);
     touch.addEventListener("change", scheduleMeasurement);
     scheduleMeasurement();
@@ -320,6 +345,9 @@ export function FallingCharacter() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", scheduleMeasurement);
       motion.removeEventListener("change", measure);
+      motion.removeEventListener("change", requestPoses);
+      window.removeEventListener("scroll", onFirstScroll);
+      window.clearTimeout(poseTimer);
       chair.removeEventListener("load", scheduleMeasurement);
       touch.removeEventListener("change", scheduleMeasurement);
       artworkImages.forEach((image) => image.removeEventListener("load", scheduleMeasurement));

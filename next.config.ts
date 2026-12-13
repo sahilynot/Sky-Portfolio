@@ -14,11 +14,7 @@ const config: NextConfig = {
     }];
   },
   redirects() {
-    return [
-      { source: "/portfolio", destination: "/", permanent: true },
-      // The CV is a standalone static page kept verbatim from the old site.
-      { source: "/resume", destination: "/resume/index.html", permanent: false },
-    ];
+    return [{ source: "/portfolio", destination: "/", permanent: true }];
   },
 };
 
