@@ -63,14 +63,20 @@ export const experience = [
     period: "May 2026 – Sep 2026",
     title: "Full Stack Developer Intern",
     place: "Jabsz Studios",
-    detail: "Ed-Tech platform, payments, verifiable certificates",
+    bullets: [
+      "Architected a React and Supabase Ed-Tech platform, implementing role-based access control (RBAC) and Razorpay for seamless payment processing.",
+      "Integrated Gemini AI for dynamic testing, automated YouTube course synchronization, and leveraged pdf-lib to generate publicly verifiable certificates.",
+    ],
     skills: ["React", "Supabase", "Razorpay"],
   },
   {
     period: "Apr 2025 – Jun 2025",
     title: "Full Stack Developer",
     place: "VegaH LLC",
-    detail: "AntsQ migration to React, AI writing tools",
+    bullets: [
+      "Spearheaded the UI/UX redesign and migration of the AntsQ platform from a legacy WordPress system to a modern React frontend, improving cross-device responsiveness and boosting overall user engagement by 25% while significantly reducing page load times.",
+      "Engineered core functionalities for an AI Chatbot Generator and AI Writer, integrating them seamlessly with a scalable Supabase (PostgreSQL) backend.",
+    ],
     skills: ["React", "PostgreSQL", "AI"],
   },
   {
