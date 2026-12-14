@@ -76,13 +76,7 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
       <ul className="postcard-grid" aria-label="Selected projects">
         {projects.map((project) => (
           <li className="postcard-slot" key={project.id}>
-            <button
-              className="postcard"
-              data-color={project.color}
-              type="button"
-              aria-haspopup="dialog"
-              onClick={(event) => setSelection({ project, trigger: event.currentTarget })}
-            >
+            <div className="postcard" data-color={project.color}>
               <span className="postcard-paper">
                 <span className="postcard-picture">
                   <Image {...project.image} alt="" sizes={postcardSizes} unoptimized loading="lazy" decoding="async" />
@@ -91,9 +85,27 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
                   <span className="postcard-category">{project.category}</span>
                   <strong>{project.name}</strong>
                   <span className="postcard-arrow"><Icon name="diagonal" /></span>
+                  <span className="postcard-outcome">{project.outcome}</span>
+                  <span className="postcard-stack">
+                    {project.stack.map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
+                  </span>
+                  {project.links[0] && (
+                    <a className="postcard-source" href={project.links[0].href} target="_blank" rel="noreferrer">
+                      {project.links[0].label} <Icon name="diagonal" />
+                    </a>
+                  )}
                 </span>
               </span>
-            </button>
+              <button
+                className="postcard-open"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={`${project.name}: open project details`}
+                onClick={(event) => setSelection({ project, trigger: event.currentTarget })}
+              />
+            </div>
           </li>
         ))}
       </ul>
