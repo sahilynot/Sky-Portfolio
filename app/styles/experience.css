@@ -126,6 +126,29 @@
   transform-origin: left center;
 }
 
+/* The resume prints two bullets per role. They keep the detail line's type
+   and reveal, with a wider measure so a full sentence does not run to eight
+   lines, and a dot marker instead of a list indent. */
+.experience-bullets {
+  display: grid;
+  gap: 7px;
+  max-width: 56ch;
+  padding: 0;
+  list-style: none;
+}
+.experience-bullets li { position: relative; padding-inline-start: 17px; }
+.experience-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: .62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .5;
+}
+
 .experience-skills {
   display: flex;
   align-items: center;
