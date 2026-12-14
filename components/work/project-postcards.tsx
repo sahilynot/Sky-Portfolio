@@ -77,6 +77,13 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
         {projects.map((project) => (
           <li className="postcard-slot" key={project.id}>
             <div className="postcard" data-color={project.color}>
+              <button
+                className="postcard-open"
+                type="button"
+                aria-haspopup="dialog"
+                aria-label={`${project.name}: open project details`}
+                onClick={(event) => setSelection({ project, trigger: event.currentTarget })}
+              >
               <span className="postcard-paper">
                 <span className="postcard-picture">
                   <Image {...project.image} alt="" sizes={postcardSizes} unoptimized loading="lazy" decoding="async" />
@@ -91,21 +98,15 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
                       <span key={tech}>{tech}</span>
                     ))}
                   </span>
-                  {project.links[0] && (
-                    <a className="postcard-source" href={project.links[0].href} target="_blank" rel="noreferrer">
-                      {project.links[0].label} <Icon name="diagonal" />
-                    </a>
-                  )}
                 </span>
               </span>
-              <button
-                className="postcard-open"
-                type="button"
-                aria-haspopup="dialog"
-                aria-label={`${project.name}: open project details`}
-                onClick={(event) => setSelection({ project, trigger: event.currentTarget })}
-              />
+              </button>
             </div>
+            {project.links[0] && (
+              <a className="postcard-source" href={project.links[0].href} target="_blank" rel="noreferrer">
+                {project.links[0].label} <Icon name="diagonal" />
+              </a>
+            )}
           </li>
         ))}
       </ul>
