@@ -4,6 +4,8 @@ export type Project = {
   category: string;
   color: "yellow" | "blue" | "accent";
   description: string;
+  outcome: string;
+  stack: readonly string[];
   image: { src: string; alt: string; width: number; height: number };
   links: readonly { label: string; href: string }[];
 };
@@ -29,6 +31,8 @@ export const projects: readonly Project[] = [
     category: "Geo-location PWA",
     color: "yellow",
     description: "A geo-location PWA that connects campus canteens with nearby NGOs so surplus food gets redistributed instead of binned. Real-time map, push notifications, 100+ students using it.",
+    outcome: "Surplus canteen food routed to nearby NGOs, with 100+ students on it.",
+    stack: ["Next.js", "Supabase", "Leaflet"],
     image: { src: "/images/projects/annmitra.jpg", alt: "The AnnMitra landing page: Reduce Food Waste, Feed Your Community", width: 1200, height: 800 },
     links: [
       { label: "Source", href: "https://github.com/sahilynot/AnnMitra" },
@@ -40,6 +44,8 @@ export const projects: readonly Project[] = [
     category: "Applied AI",
     color: "blue",
     description: "An AI interview assistant that reads a candidate's resume and writes interview questions that follow what they actually wrote, with evaluation analytics on top.",
+    outcome: "Interview questions written from the candidate's own resume, with evaluation analytics.",
+    stack: ["Next.js", "React", "Gemini API"],
     image: { src: "/images/projects/hireloom.jpg", alt: "The HireLoom landing page: Precision Tools for Modern Hiring", width: 1200, height: 800 },
     links: [
       { label: "Source", href: "https://github.com/sahilynot/HireLoom" },
@@ -51,6 +57,8 @@ export const projects: readonly Project[] = [
     category: "Video conferencing",
     color: "accent",
     description: "A video conferencing app built with Next.js and TypeScript: instant and scheduled meetings, personal rooms, screen sharing, recording and participant controls, with Clerk authentication and Stream for the real-time video.",
+    outcome: "Instant and scheduled meetings, screen sharing, recording and participant controls.",
+    stack: ["Next.js", "TypeScript", "Stream"],
     image: { src: "/images/projects/zoomout.jpg", alt: "The Zoom Out home screen with its sidebar and four action cards: New Meeting, Join Meeting, Schedule Meeting and View Recordings", width: 1240, height: 800 },
     links: [
       { label: "Source", href: "https://github.com/sahilynot/Zoom-Out" },
@@ -63,20 +71,14 @@ export const experience = [
     period: "May 2026 – Sep 2026",
     title: "Full Stack Developer Intern",
     place: "Jabsz Studios",
-    bullets: [
-      "Architected a React and Supabase Ed-Tech platform, implementing role-based access control (RBAC) and Razorpay for seamless payment processing.",
-      "Integrated Gemini AI for dynamic testing, automated YouTube course synchronization, and leveraged pdf-lib to generate publicly verifiable certificates.",
-    ],
+    detail: "Ed-Tech platform, payments, verifiable certificates",
     skills: ["React", "Supabase", "Razorpay"],
   },
   {
     period: "Apr 2025 – Jun 2025",
     title: "Full Stack Developer",
     place: "VegaH LLC",
-    bullets: [
-      "Spearheaded the UI/UX redesign and migration of the AntsQ platform from a legacy WordPress system to a modern React frontend, improving cross-device responsiveness and boosting overall user engagement by 25% while significantly reducing page load times.",
-      "Engineered core functionalities for an AI Chatbot Generator and AI Writer, integrating them seamlessly with a scalable Supabase (PostgreSQL) backend.",
-    ],
+    detail: "AntsQ migration to React, AI writing tools",
     skills: ["React", "PostgreSQL", "AI"],
   },
   {
