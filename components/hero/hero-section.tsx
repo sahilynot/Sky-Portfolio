@@ -14,7 +14,13 @@ export function HeroSection() {
         <HeroTitle />
         <HeroCharacter />
         <div className="hero-end">
-          <p><Icon name="code" /> Full Stack Developer</p>
+          <div className="hero-identity">
+            <p><Icon name="code" /> Full Stack Developer</p>
+            <p className="hero-availability">
+              I’m in my final year of CSE (AI &amp; ML) at Heritage Institute of Technology,
+              Kolkata, and I’m looking for SDE and full-stack roles from 2027.
+            </p>
+          </div>
         </div>
       </section>
     </div>
