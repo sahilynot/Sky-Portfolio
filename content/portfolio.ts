@@ -12,7 +12,7 @@ export const profile = {
   name: "Sahil Kumar",
   email: "sahilynot@gmail.com",
   github: "https://github.com/sahilynot",
-  linkedin: "https://www.linkedin.com/in/sahilkumar",
+  linkedin: "https://www.linkedin.com/in/sahilynot",
 };
 
 export const portrait = {
