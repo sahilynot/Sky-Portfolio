@@ -158,13 +158,15 @@
    one click target through an overlay button, and the source link sits above
    it so it is still a real link. */
 .postcard-open {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+  display: block;
+  width: 100%;
   padding: 0;
   border: 0;
   border-radius: 5px;
   background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
   cursor: pointer;
 }
 .postcard-open:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
@@ -193,21 +195,17 @@
   text-transform: uppercase;
 }
 .postcard-source {
-  grid-column: 1 / -1;
-  position: relative;
-  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   width: fit-content;
-  margin-top: 11px;
+  margin: 10px 2px 0;
   color: var(--project-ink);
   font: 700 11px/1.4 var(--mono);
   letter-spacing: .09em;
   text-transform: uppercase;
   text-decoration: underline;
   text-underline-offset: .26em;
-  pointer-events: auto;
 }
 .postcard-source svg { width: 13px; height: 13px; }
 .postcard:focus-visible { transform: rotate(0deg); }
