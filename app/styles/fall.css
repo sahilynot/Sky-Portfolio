@@ -127,6 +127,19 @@
   .fall-layer .fall-figure { filter: none; }
   .fall-yoyo .yoyo-line { animation-name: fall-yoyo-sway; }
 }
+/* On narrow screens the display headings run the full width, so the descent
+   figure would otherwise sit on top of them. The headings paint above the
+   layer (the nav stays above both) and carry a soft sky-toned halo: invisible
+   over the sky, visible only where the figure passes behind the letters. */
+@media (max-width: 700px) {
+  .sky-descent :is(.section-heading, .experience-entry) { z-index: auto; }
+  .sky-descent :is(h2, h3) {
+    position: relative;
+    z-index: 7;
+    text-shadow: 0 0 4px #eaf4fd, 0 0 10px #eaf4fd, 0 0 18px #eaf4fd;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fall-layer, .fall-landing { display: none; }
   .hero-character[data-in-flight] .hero-empty-chair { opacity: 0; }
