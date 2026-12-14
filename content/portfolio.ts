@@ -53,7 +53,6 @@ export const projects: readonly Project[] = [
     description: "A video conferencing app built with Next.js and TypeScript: instant and scheduled meetings, personal rooms, screen sharing, recording and participant controls, with Clerk authentication and Stream for the real-time video.",
     image: { src: "/images/projects/zoomout.jpg", alt: "The Zoom Out home screen with its sidebar and four action cards: New Meeting, Join Meeting, Schedule Meeting and View Recordings", width: 1240, height: 800 },
     links: [
-      { label: "Live app", href: "https://zoom-out.vercel.app" },
       { label: "Source", href: "https://github.com/sahilynot/Zoom-Out" },
     ],
   },
