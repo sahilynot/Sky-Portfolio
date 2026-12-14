@@ -16,6 +16,7 @@ export function ContactFooter() {
         <header>
           <p className="section-label" data-text-reveal="copy">Get in touch</p>
           <SectionTitle id="contact-title" lines={[{ text: "Let’s build" }, { text: "something", accent: ".", className: "footer-underline" }]} />
+          <p className="footer-note">Looking for SDE and full-stack roles from 2027.</p>
         </header>
         <div className="fall-landing" aria-hidden="true" hidden>
           <div className="fall-ground" />
