@@ -25,6 +25,7 @@ type Entry = {
   period: string;
   title: string;
   place: string;
+  location?: string;
   detail?: string;
   bullets?: readonly string[];
   skills: readonly (keyof typeof skillIcons)[];
@@ -61,11 +62,11 @@ export function ExperienceRoute() {
         </div>
 
         <ol className="experience-stops">
-          {stops.map(({ period, title, place, detail, bullets, skills }, index) => (
+          {stops.map(({ period, title, place, location, detail, bullets, skills }, index) => (
             <li
               className="experience-stop"
               data-flight-stop
-              key={title}
+              key={place}
               style={{ "--stop-offset": 1 - experienceWaypoints[index].x / width } as CSSProperties}
             >
               <span className="experience-waypoint" aria-hidden="true" />
@@ -78,7 +79,10 @@ export function ExperienceRoute() {
                     </span>
                   ))}
                 </h3>
-                <p className="experience-place">{place}</p>
+                <p className="experience-place">
+                  {place}
+                  {location ? ` · ${location}` : null}
+                </p>
                 {bullets && bullets.length > 0 ? (
                   <ul className="experience-detail experience-bullets">
                     {bullets.map((bullet) => (
