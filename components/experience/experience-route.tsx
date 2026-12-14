@@ -19,6 +19,19 @@ const skillIcons = {
   AI: { color: "#6b4bb0", art: <path d="M12 3v4m0 10v4M3 12h4m10 0h4M6.3 6.3l2.8 2.8m5.8 5.8 2.8 2.8m0-11.4-2.8 2.8m-5.8 5.8-2.8 2.8" /> },
 };
 
+// The resume is the source of truth for these entries: roles carry the two
+// bullets it prints, education carries its one line.
+type Entry = {
+  period: string;
+  title: string;
+  place: string;
+  detail?: string;
+  bullets?: readonly string[];
+  skills: readonly (keyof typeof skillIcons)[];
+};
+
+const stops: readonly Entry[] = experience;
+
 export function ExperienceRoute() {
   return (
     <section className="experience wrap" id="experience" aria-labelledby="experience-title">
@@ -48,7 +61,7 @@ export function ExperienceRoute() {
         </div>
 
         <ol className="experience-stops">
-          {experience.map(({ period, title, place, detail, skills }, index) => (
+          {stops.map(({ period, title, place, detail, bullets, skills }, index) => (
             <li
               className="experience-stop"
               data-flight-stop
@@ -66,7 +79,15 @@ export function ExperienceRoute() {
                   ))}
                 </h3>
                 <p className="experience-place">{place}</p>
-                <p className="experience-detail">{detail}</p>
+                {bullets && bullets.length > 0 ? (
+                  <ul className="experience-detail experience-bullets">
+                    {bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="experience-detail">{detail}</p>
+                )}
                 <ul className="experience-skills" aria-label="Skills">
                   {skills.map((name, skillIndex) => (
                     <li key={name} style={{ "--skill-index": skillIndex } as CSSProperties}>
