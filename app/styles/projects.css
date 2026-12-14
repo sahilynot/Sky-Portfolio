@@ -152,6 +152,64 @@
 }
 
 .postcard-arrow svg { width: 17px; height: 17px; }
+
+/* The card face carries the outcome, the stack and the source link, so a
+   reader gets the substance without opening the dialog. The whole card stays
+   one click target through an overlay button, and the source link sits above
+   it so it is still a real link. */
+.postcard-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+.postcard-open:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+.postcard:has(.postcard-open:focus-visible) { transform: rotate(0deg); }
+.postcard-outcome {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  color: #3c5264;
+  font-size: clamp(13px, 1.15vw, 15px);
+  line-height: 1.42;
+}
+.postcard-stack {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.postcard-stack span {
+  padding: 2px 8px;
+  border: 1px solid #44617d33;
+  border-radius: 999px;
+  color: #3f586b;
+  font: 700 10px/1.5 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.postcard-source {
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 11px;
+  color: var(--project-ink);
+  font: 700 11px/1.4 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: .26em;
+  pointer-events: auto;
+}
+.postcard-source svg { width: 13px; height: 13px; }
 .postcard:focus-visible { transform: rotate(0deg); }
 .postcard-slot:focus-within { z-index: 1; }
 
